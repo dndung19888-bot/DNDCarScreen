@@ -1,0 +1,23 @@
+BUILD APK BANG POWERSHELL (WINDOWS) - KHONG CAN ANDROID STUDIO
+
+1. Cai JDK 17:
+   winget install EclipseAdoptium.Temurin.17.JDK
+
+2. Tai Android "Command line tools only" tai:
+   https://developer.android.com/studio#command-line-tools-only
+   Giai nen vao: C:\Android\cmdline-tools\latest\
+   (ben trong phai co thu muc bin)
+
+3. Mo PowerShell MOI, chay:
+   $env:ANDROID_HOME = "C:\Android"
+   [Environment]::SetEnvironmentVariable("ANDROID_HOME", "C:\Android", "User")
+   cd C:\Android\cmdline-tools\latest\bin
+   .\sdkmanager.bat --licenses          (go y roi Enter cho tat ca)
+   .\sdkmanager.bat "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+4. Vao thu muc du an va build:
+   cd duong\dan\toi\DNDCarScreen
+   .\gradlew.bat assembleDebug
+
+5. File APK nam o:
+   app\build\outputs\apk\debug\app-debug.apk
